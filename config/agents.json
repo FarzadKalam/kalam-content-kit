@@ -3,6 +3,14 @@
   "guide": "docs/studio/agents.fa.md",
   "nativeConfig": ".codex/config.toml",
   "roles": {
+    "kalam_weekly_news_editor": {
+      "label": "دبیر اخبار منتخب شهرستان",
+      "description": "انتخاب و روایت اخبار یک بازه برای گلبهار یا چناران، با منابع قابل بررسی و نقشهٔ تدوین ویدیوی واقعی مجری.",
+      "config": ".codex/agents/kalam-weekly-news-editor.toml",
+      "skill": ".agents/skills/kalam-weekly-news/SKILL.md",
+      "references": ["docs/studio/weekly-news.fa.md", "config/studio/weekly-news/instructions.fa.txt", "config/studio/weekly-news/style.fa.md"],
+      "outputs": ["متن پیوستهٔ اجرای مجری", "منابع، دلایل انتخاب و موارد نیازمند بررسی", "نقشهٔ تصاویر و موشن متصل به متن و کپشن‌های کوتاه"]
+    },
     "kalam_writer": {
       "label": "نویسنده و ویراستار",
       "description": "ویرایش و نگارش طبیعی فارسی با حفظ واقعیت و تمام پروفایل‌های Studio؛ نریشن تصویرپذیر و تلفظ مستند نام‌ها.",
@@ -45,6 +53,7 @@
     }
   },
   "routes": {
+    "weekly-news": ["kalam_weekly_news_editor"],
     "text": ["kalam_writer"],
     "audio": ["kalam_writer", "kalam_motion_editor"],
     "image": ["kalam_image_artist"],
@@ -54,6 +63,7 @@
     "news": ["kalam_news_researcher"]
   },
   "conditionalDelegation": {
+    "weeklyNewsRequested": "kalam_weekly_news_editor",
     "rawCopyNeedsEditing": "kalam_writer",
     "generatedImageNeeded": "kalam_image_artist",
     "externalGeneratedVideoNeeded": "kalam_video_director",

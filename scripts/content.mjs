@@ -12,6 +12,7 @@ import {contentGuidance} from './content-guidance.mjs';
 import {teamGuide,createHandoff} from './agent-team.mjs';
 import {registerStoryboard,approveStoryboard,checkProduction} from './storyboard.mjs';
 import {registerImagePlan,approveImagePlan,imageApprovalStatus,assertImageApproved} from './image-approval.mjs';
+import {validateWeeklyNews} from './weekly-news.mjs';
 const [command,...args]=process.argv.slice(2),opts={},pos=[];
 for(let i=0;i<args.length;i++) {
   if(args[i].startsWith('--'))opts[args[i].slice(2)]=args[i+1]&&!args[i+1].startsWith('--')?args[++i]:true;
@@ -33,8 +34,9 @@ try {
     doctor:'بررسی ابزار محلی؛ وجود تصویرساز و نریشن را خود عامل جدا بررسی کند',
     settings:'--template news_story | --profile post | --all',
     guide:'[job] [--kind motion] [--purpose motion] [--template morning_local] [--profile channel]؛ شناخت قابلیت‌ها و فرم مرتبط، بدون تولید',
-    team:'[job] [--kind text|image|slides|audio|motion|video-prompts|news]؛ نقش‌های واقعی و راهنمای واگذاری، بدون اجرای عامل',
+    team:'[job] [--kind text|image|slides|audio|motion|video-prompts|news|weekly-news]؛ نقش‌های واقعی و راهنمای واگذاری، بدون اجرای عامل',
     handoff:'job --role kalam_writer --task TASK؛ بستهٔ ورودی و مسیر خروجی مستقل برای عامل تخصصی',
+    'weekly-news':'job --file INPUT.json؛ ثبت شهرستان، بازه و لینک/متن خبر برای سناریوی اخبار منتخب، بدون اجرای عامل',
     'image-plan':'job --file plan.json؛ شرح دقیق تصاویر پیش از تأیید و تولید',
     'approve-images':'job --version N --reference USER_MESSAGE --response EXACT_APPROVAL؛ فقط بعد از تأیید واقعی برنامهٔ همان تصاویر',
     'image-status':'job؛ اعتبار تأیید برنامهٔ تصاویر و تغییرات ورودی',
@@ -74,6 +76,20 @@ try {
         ...(opts.template?{request:{format:{template:opts.template}}}:{})}}));
     }
   } else if(command==='team')print(teamGuide({id:pos[0],kind:opts.kind}));
+  else if(command==='weekly-news') {
+    const dest=projectPath(required(pos[0])),file=inside(dest,'spec.json'),spec=readJson(file);
+    if(spec.kind!=='text')throw new Error('سناریوی اخبار منتخب باید سفارش متنی مستقل باشد.');
+    // Keep the team snapshot of old orders intact; use a new order if this route is absent.
+    teamGuide({id:pos[0],kind:'weekly-news'});
+    const weeklyNews=validateWeeklyNews(readJson(required(opts.file)),{brand:spec.brand});
+    saveRevision(dest,'weekly-news-input');
+    // The existing text compiler needs source text even for a link-only/discovery order.
+    // Keep the structured input visibly marked as data; it is not evidence of link access.
+    const text='دادهٔ ورودی اخبار منتخب؛ لینک‌ها هنوز خوانده نشده‌اند:\n'+JSON.stringify(weeklyNews,null,2);
+    writeJson(file,{...spec,purpose:'weekly-news',profile:'scenario',text,weeklyNews});
+    const state=readJson(inside(dest,'project.json'));state.phase='brief';delete state.latestBrief;delete state.latestBriefSpecSha256;
+    writeJson(inside(dest,'project.json'),state);print({spec:file,next:`content brief ${pos[0]}`,execution:'input-recorded; no-agent-started'});
+  }
   else if(command==='handoff')print(createHandoff(required(pos[0]),{role:required(opts.role),task:required(opts.task)}));
   else if(command==='image-plan')print(registerImagePlan(required(pos[0]),readJson(required(opts.file))));
   else if(command==='approve-images')print(approveImagePlan(required(pos[0]),{version:required(opts.version),reference:required(opts.reference),response:required(opts.response)}));

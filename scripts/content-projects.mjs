@@ -8,6 +8,7 @@ import {defaultDataRequests,refreshData,dataIsFresh} from './content-data.mjs';
 import {contentGuidance} from './content-guidance.mjs';
 import {freezeTeam} from './agent-team.mjs';
 import {imageApprovalStatus} from './image-approval.mjs';
+import {weeklyNewsBrief} from './weekly-news.mjs';
 
 export const kinds=['text','image','slides','audio','video-prompts','motion'];
 export const projectPath=(id,root=ROOT)=>inside(path.join(root,'.local/projects'),safeId(id));
@@ -121,6 +122,8 @@ export function buildBrief(id,root=ROOT) {
     if(!data.canRender)throw new Error('داده‌های روز آماده نیستند؛ گزارش publicData را بخوان، منبع وب معتبر وارد کن یا دادهٔ دستیِ تأییدشده را انتخاب کن.');
   }
   const result=compile(specPath,inside(dest,'settings'));
+  const currentSpec=readJson(specPath);
+  if(currentSpec.purpose==='weekly-news')result.weeklyNews=weeklyNewsBrief(currentSpec,inside(dest,'settings'));
   if(['image','slides'].includes(readJson(specPath).kind))result.imageApproval=imageApprovalStatus(id,root);
   result.assistantGuidance=contentGuidance({spec:readJson(specPath),state:readJson(inside(dest,'project.json')),settingsDir:inside(dest,'settings'),root});
   saveRevision(dest,'compile-brief');

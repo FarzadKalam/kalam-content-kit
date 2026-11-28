@@ -22,18 +22,19 @@
   ],
   "fontPolicy": {
     "primary": "Peyda",
-    "complement": ["Morabba", "Parsa"],
+    "complement": ["Parsa"],
     "captionFallback": "Vazirmatn",
     "selection": "brand-default",
     "roles": {
-      "headline": {"family": "Morabba", "weights": [700, 800, 900]},
-      "kineticEmphasis": {"family": "Morabba", "weights": [700, 800, 900]},
-      "body": {"family": "Peyda", "weights": [400, 600]},
-      "captions": {"family": "Peyda", "weights": [600, 700]},
+      "headline": {"family": "Peyda", "weights": [900]},
+      "eyebrow": {"family": "Peyda", "weights": [600, 700]},
+      "kineticEmphasis": {"family": "Peyda", "weights": [400, 600, 700, 900]},
+      "body": {"family": "Peyda", "weights": [400]},
+      "captions": {"family": "Peyda", "weights": [400, 600]},
       "identity": {"family": "Peyda", "weights": [600, 700]},
       "handwrittenAccent": {"family": "Parsa", "weights": [400], "usage": "optional-short-phrase-when-story-benefits"}
     },
-    "notes": "Owner selected Peyda + Morabba and optional Parsa handwriting, 2026-11-06. Roles are editorial defaults; vary by content, keep real weights and Persian word joining. Meem remains disabled."
+    "notes": "Unified Peyda hierarchy per owner instruction: Peyda Black (900) for headlines, numbers and key emphasis, SemiBold/Bold (600/700) for eyebrows/subheads, Regular (400) for body/captions. Avoid applying animated light-to-heavy weight crossfades across all text; use static weight contrast and accent colors cleanly. Meem remains disabled."
   },
   "colorEvidence": "Official Kalam Studio brand map, verified 2026-11-02",
   "handleEvidence": "Owner explicitly confirmed dot-separated Instagram handles, 2026-11-02",
@@ -46,21 +47,29 @@
     "handle": "@golbahar.kalametaze",
     "handleDirection": "ltr",
     "handleVisibility": "always",
+    "layering": "dedicated-top-layer-above-curtains",
     "legacyOverlays": "archive-only"
   },
   "motionDirection": {
     "guide": "docs/workflows/news-motion.md",
-    "backgrounds": [
-      "editorial-light",
-      "paper-layers-light",
-      "pastel-color-field",
-      "soft-geometric-light",
-      "footage-aware",
-      "layered-light",
-      "angled-grid-gradient"
+    "archetypes": [
+      "aj-documentary",
+      "nyt-broadsheet",
+      "vox-explainer",
+      "kinetic-type-slam",
+      "split-magazine",
+      "bento-glass-tech-only"
     ],
-    "cards": "glass-when-needed",
-    "text": "kinetic-phrase-based",
+    "backgrounds": [
+      "full-bleed-documentary-photo",
+      "editorial-paper-light",
+      "split-magazine-contrast",
+      "pastel-color-field",
+      "colour-flood-seam"
+    ],
+    "photoFraming": "mostly-full-screen-occasionally-aspect-fitted",
+    "cards": "avoid-repetitive-boxes-bento-tech-only",
+    "text": "kinetic-word-by-word-mute-readable",
     "nonCardTools": [
       "documented-charts",
       "progress",
@@ -69,30 +78,23 @@
       "animated-svg"
     ],
     "backgroundPolicy": {
-      "defaultTone": "light",
-      "prevalence": "most-projects-and-majority-of-graphic-scene-duration",
+      "defaultTone": "balanced-full-bleed-and-editorial-light",
+      "prevalence": "dark-scrim-over-full-bleed-photos-balanced-with-warm-paper-light-for-analysis",
       "lightPalette": [
-        "white",
+        "#f4f1ea",
+        "#faf8f4",
         "ivory",
-        "light-gray",
         "soft-pastels"
       ],
-      "darkUsage": "content-justified-or-brief-emphasis; document in DECISIONS.md",
-      "variety": "vary composition, surface, depth, grid angle, spacing, motion and fade regions; compare previous project when available",
+      "darkUsage": "full-bleed-photo-legibility-or-documentary-emphasis",
+      "variety": "vary archetype, text alignment, photo framing, color transitions and pacing across beats; never clone stage.html grid",
       "footage": "preserve actual lighting and color",
-      "review": "record light predominance, variety and text contrast in REVIEW.md",
+      "review": "record archetype, photo framing balance, mute readability and clean SFX telemetry in REVIEW.md",
       "grid": {
-        "style": "angled-moving-faint-with-soft-faded-regions",
-        "lines": "thin-low-contrast",
+        "style": "optional-accent-never-mandatory",
+        "lines": "thin-low-contrast-when-used",
         "motion": "slow-timeline-driven; no CSS loop or unseeded random",
         "fade": "soft spatial masks on grid only; keep text and identity sharp",
-        "variation": [
-          "angle",
-          "line-spacing",
-          "scale",
-          "motion-direction",
-          "fade-regions"
-        ],
         "footage": "graphic areas only; keep faces and news details clear"
       }
     }

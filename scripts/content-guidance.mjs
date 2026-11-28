@@ -31,7 +31,7 @@ export function contentGuidance({spec={},state={},settingsDir,root=ROOT}={}) {
   const musicInstructionsPresent=fs.existsSync(musicInstructions);
   return {
     policy,
-    team:teamGuide({id:state.id,kind:spec.kind,root}),
+    team:teamGuide({id:state.id,kind:spec.purpose==='weekly-news'?'weekly-news':spec.kind,root}),
     brandTypography,
     context:{kind:spec.kind||null,brand:spec.brand||null,purpose:spec.purpose||null,templates:activeTemplates,profile:spec.profile||null,
       motionNarration:spec.purpose==='motion',music:spec.music||null,
@@ -62,6 +62,11 @@ export function contentGuidance({spec={},state={},settingsDir,root=ROOT}={}) {
       newsDiscovery:{guide:'docs/studio/news-discovery.fa.md',skill:'.agents/skills/kalam-news/SKILL.md',settings:'config/news.json',
         execution:'native-web-search-and-source-reading; local-evidence-and-ranking',command:'npm run news -- help',
         sources:['news-sites','public-channels','public-social-posts'],automaticPublication:false},
+      weeklyNews:{guide:'docs/studio/weekly-news.fa.md',skill:'.agents/skills/kalam-weekly-news/SKILL.md',
+        role:'kalam_weekly_news_editor',purpose:'weekly-news',kind:'text',profile:'scenario',
+        cities:['golbahar','chenaran'],inputs:['news-links','news-text','requested-discovery'],
+        settings:'config/studio/weekly-news',command:'npm run content -- weekly-news JOB --file INPUT.json',
+        editingRole:'kalam_motion_editor',timing:'actual-presenter-video-after-script'},
       publicData:{guide:'docs/studio/public-data.fa.md',catalog:'catalog/public-data.json',newsDiscovery:false}
     },
     references:referenceGroups,

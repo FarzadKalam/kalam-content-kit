@@ -24,7 +24,7 @@ export function teamGuide({id,kind,root=ROOT}={}) {
   }
   source=source&&fs.existsSync(source)?source:path.join(root,'config/agents.json');
   if(!fs.existsSync(source))return {status:'not-configured',roles:{},execution:'no-agent-started'};
-  const team=readJson(source),requested=kind||spec?.kind||'all';
+  const team=readJson(source),requested=kind||(spec?.purpose==='weekly-news'?'weekly-news':spec?.kind)||'all';
   if(requested!=='all'&&!team.routes[requested])throw new Error('مسیر تیم ناشناخته است.');
   return {...team,source,primaryRoles:team.routes[requested]||[],requested,
     execution:'guidance-only; coordinator-must-use-real-subagent-tools',

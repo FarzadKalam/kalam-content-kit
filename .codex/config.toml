@@ -26,3 +26,7 @@ config_file = "agents/kalam-video-director.toml"
 [agents.kalam_news_researcher]
 description = "کشف و ارزیابی خبر تازه و سوژهٔ کم‌پوشش با وب واقعی، مدرک و سابقهٔ محلی."
 config_file = "agents/kalam-news-researcher.toml"
+
+[agents.kalam_weekly_news_editor]
+description = "دبیر اخبار منتخب هفته یا بازهٔ دلخواه؛ سناریوی اجرای گلبهار و چناران از خبرهای مستند، همراه نقشهٔ تدوین و کپشن کوتاه."
+config_file = "agents/kalam-weekly-news-editor.toml"
