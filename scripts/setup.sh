@@ -10,6 +10,10 @@ export PUPPETEER_CACHE_DIR="$kit_root/.cache/browsers" PLAYWRIGHT_BROWSERS_PATH=
 mkdir -p "$TMPDIR"
 command -v node >/dev/null || { echo 'Node.js 22.12+ is required.' >&2; exit 1; }
 node -e 'const [a,b]=process.versions.node.split(".").map(Number);if(a<22||(a===22&&b<12))process.exit(1)' || { echo 'Node.js 22.12+ is required.' >&2; exit 1; }
-npm ci --no-audit --no-fund
+if ! npm ci --no-audit --no-fund; then
+  echo 'npm ci failed. If the FFmpeg download failed and you already have FFmpeg, set FFMPEG_BIN to its absolute path and retry. See docs/studio/start.fa.md.' >&2
+  exit 1
+fi
 if [[ "${1:-}" == --with-remotion ]]; then npm ci --prefix engines/remotion --no-audit --no-fund; fi
 node scripts/kit.mjs doctor
+node scripts/kit.mjs hf remove-background --info --json

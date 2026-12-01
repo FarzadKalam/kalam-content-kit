@@ -1,7 +1,6 @@
 param([string]$Python = 'python')
 $ErrorActionPreference = 'Stop'
 $kitRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-if ($kitRoot -match '^[Cc]:\\') { throw 'Use a non-C drive.' }
 $env:TEMP = Join-Path $kitRoot '.cache/temp'; $env:TMP = $env:TEMP
 $env:PIP_CACHE_DIR = Join-Path $kitRoot '.cache/pip'
 $env:HF_HOME = Join-Path $kitRoot '.cache/huggingface'

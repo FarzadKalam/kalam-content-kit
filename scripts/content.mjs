@@ -4,7 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {ROOT,inside,readJson,writeJson,browser,localEnv} from './lib/paths.mjs';
-import {binary} from './lib/tools.mjs';
+import {binary,checkMediaBinary} from './lib/tools.mjs';
 import {python} from './lib/studio-runtime.mjs';
 import {createContentProject,projectPath,attachReference,buildBrief,saveRevision,kinds} from './content-projects.mjs';
 import {defaultDataRequests,refreshData,importWebData,validateData} from './content-data.mjs';
@@ -60,7 +60,7 @@ try {
     const checks={node:{passed:major>22||major===22&&minor>=12,value:process.version},python:{passed:!!py,value:py},
       writableRoot:{passed:false,value:ROOT},browser:{passed:!!browser(),value:browser()||null}};
     try{fs.accessSync(ROOT,fs.constants.W_OK);checks.writableRoot.passed=true}catch{}
-    for(const name of ['ffmpeg','ffprobe']){try{checks[name]={passed:fs.existsSync(binary(name))}}catch{checks[name]={passed:false}}}
+    for(const name of ['ffmpeg','ffprobe'])checks[name]=checkMediaBinary(name);
     checks.hyperframes={passed:fs.existsSync(path.join(ROOT,'node_modules/hyperframes/package.json'))};
     print({local:checks,hostTools:{image:{status:'unknown',action:'عامل باید ابزار واقعی همین جلسه را بررسی کند'},speech:{status:'unknown',fallback:'فایل صوتی ادمین'},music:{status:'unknown',fallback:'فایل مجاز یا پرامپت برای تولید جداگانهٔ کاربر'}},
       ready:{text:checks.node.passed&&checks.python.passed&&checks.writableRoot.passed,
