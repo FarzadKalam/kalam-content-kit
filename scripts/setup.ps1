@@ -17,8 +17,8 @@ $busyTools = Get-CimInstance Win32_Process -Filter "Name='esbuild.exe' OR Name='
 if ($busyTools) { throw 'Close this kit''s active previews or renders before setup. A running tool would lock files during npm ci; no dependency files have been changed.' }
 Push-Location $kitRoot
 try {
-  & npm.cmd ci --no-audit --no-fund
-  if ($LASTEXITCODE -ne 0) { throw 'npm ci failed. If the FFmpeg download failed and you already have FFmpeg, set FFMPEG_BIN to its absolute path and retry. See docs/studio/start.fa.md.' }
+  & node scripts/install-dependencies.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'Dependency setup failed. If the FFmpeg download failed and you already have FFmpeg, set FFMPEG_BIN to its absolute path and retry. See docs/studio/start.fa.md.' }
   if ($WithRemotion) {
     & npm.cmd ci --prefix engines/remotion --no-audit --no-fund
     if ($LASTEXITCODE -ne 0) { throw 'Optional Remotion installation failed.' }

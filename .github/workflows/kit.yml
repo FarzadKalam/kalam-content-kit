@@ -3,6 +3,7 @@ on: [push, pull_request]
 jobs:
   validate:
     strategy:
+      fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
@@ -14,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: npm ci --no-audit --no-fund
+      - run: node scripts/install-dependencies.mjs
         env:
           HYPERFRAMES_SKIP_SKILLS: '1'
           HYPERFRAMES_NO_UPDATE_CHECK: '1'

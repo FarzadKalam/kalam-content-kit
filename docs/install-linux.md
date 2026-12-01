@@ -13,7 +13,7 @@ npm run validate
 npm run doctor
 ```
 
-FFmpeg و FFprobe برای سیستم جاری از dependencyهای pinشده نصب می‌شوند؛ node_modules ویندوز را به لینوکس منتقل نکن. lockfile هر دو سیستم مشترک است. اگر مرورگر در مسیر معمول نیست، `export KALAM_BROWSER_PATH=/absolute/path/to/chrome` را قبل از setup بده. Chrome به کتابخانه‌های سیستم و sandbox سالم نیاز دارد؛ خطای sandbox مجوز اجرای خودکار به‌صورت root یا غیرفعال‌کردن آن نیست.
+setup فایل اجرایی FFmpeg را از نسخهٔ ثابت با بررسی SHA-256 در کش می‌گذارد و FFprobe از وابستگی ثابت npm نصب می‌شود. lockfile میان سیستم‌ها مشترک است و هر checkout وابستگی‌های سیستم خودش را نصب می‌کند. اگر مرورگر در مسیر معمول نیست، `export KALAM_BROWSER_PATH=/absolute/path/to/chrome` را قبل از setup بده. Chrome به کتابخانه‌های سیستم و sandbox سالم نیاز دارد.
 
 پوشهٔ ریپو باید قابل نوشتن باشد و برای cache، dependency، مدل و رندر فضا داشته باشد. فایل‌های موقت و کش زیر `.cache` و محیط اختیاری ASR و سفارش‌ها زیر `.local` همان checkout هستند. برای سیستم دوگانه، checkout و dependency جدا برای هر سیستم‌عامل و انتقال خصوصی پوشهٔ سفارش پیشنهاد می‌شود. setup در دسترس بودن فرمان جداسازی HyperFrames را هم می‌سنجد. [راهنمای جداسازی و کش مدل](workflows/presenter.md)
 

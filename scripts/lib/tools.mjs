@@ -1,8 +1,13 @@
 import {createRequire} from 'node:module';
 import {spawnSync} from 'node:child_process';
+import fs from 'node:fs';
+import {ffmpegCachePath} from './ffmpeg-release.mjs';
 const require=createRequire(import.meta.url);
 export function binary(name) {
-  if(name==='ffmpeg')return require('ffmpeg-static');
+  if(name==='ffmpeg') {
+    const installed=require('ffmpeg-static');
+    return process.env.FFMPEG_BIN||!fs.existsSync(ffmpegCachePath)?installed:ffmpegCachePath;
+  }
   if(name==='ffprobe')return require('@ffprobe-installer/ffprobe').path;
   throw new Error('Unknown local media tool: '+name);
 }
